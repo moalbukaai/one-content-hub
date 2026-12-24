@@ -1,0 +1,15 @@
+{
+  "name": "one-content-hub",
+  "private": true,
+  "license": "MIT",
+  "author": "Mohamad Albukaai (https://mohamadalbukaai.com)",
+  "description": "Remotion for the videos of every brand. The app itself is Python, in app/.",
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@tabler/icons-react": "^3.31.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.551"
+  }
+}

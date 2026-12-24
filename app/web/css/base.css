@@ -1,0 +1,99 @@
+/* One Content Hub. Copyright (c) 2026 Mohamad Albukaai, https://mohamadalbukaai.com. See LICENSE. */
+/* Fonts, colours, type, the page layout, the sidebar and the controls every page uses.
+   The files are loaded in this order by index.html, and a later rule wins: keep the order. */
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(/fonts/plex-arabic-400.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(/fonts/plex-latin-400.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(/fonts/plex-arabic-500.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(/fonts/plex-latin-500.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/plex-arabic-600.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(/fonts/plex-latin-600.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+
+/* ink does the work (buttons, charts, finished steps); teal only marks "here": focus, the current step, face marks, today */
+:root{
+  --bg:#FFFFFF; --side:#F5F5F3; --panel:#FFFFFF; --raised:#E8E8E5;
+  --line:#DEDEDA; --edge:#85878A;
+  --text:#17191C; --dim:#5A5E63; --ink:#17191C; --on:#FFFFFF; --ink-hover:#3A3E43;
+  --accent:#0B7A75; --good:#167A48; --bad:#B42318; --hover:#EFEFEC; --tint:#E4F1EF; --glow:rgba(11,122,117,.18);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#17181A; --side:#101112; --panel:#1F2123; --raised:#2D3033;
+  --line:#303336; --edge:#7E8286;
+  --text:#F1F1EF; --dim:#A9ACB0; --ink:#F1F1EF; --on:#17181A; --ink-hover:#CFCFCC;
+  --accent:#5CC8BE; --good:#6CCB98; --bad:#FF9C92; --hover:#232527; --tint:#1D3331; --glow:rgba(92,200,190,.24);
+  color-scheme:dark;
+}
+*,*::before{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font:400 15px/1.55 Plex,"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Thonburi,system-ui,"Segoe UI",sans-serif;display:grid;
+  grid-template-columns:232px minmax(0,1fr)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:32px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+[dir=auto]{letter-spacing:0}
+h2{font-size:18px;line-height:1.4;font-weight:600}
+h3{font-size:15px;font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dim{color:var(--dim)}
+.small{font-size:13px}
+p[dir=rtl]{line-height:1.9}
+
+/* list of videos */
+aside{background:var(--side);border-inline-end:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;
+  padding:20px 12px 12px;align-self:start}
+nav{margin-top:14px}
+.nav{min-height:44px;margin-top:2px}
+.brand{padding:4px 10px 14px;font-weight:600;font-size:18px}
+.group{margin-top:22px}
+.group h2{font-size:13px;font-weight:500;color:var(--dim);padding:0 10px 4px}
+.vid{width:100%;min-height:52px;padding:7px 10px;border-radius:4px;display:block}
+.vid:hover{background:var(--hover)}
+.vid[aria-current]{background:var(--raised);font-weight:600}
+.vid span{display:block}
+.foot{margin-top:auto;padding-top:10px}
+.foot .vid{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.proto{font-size:12px;color:var(--dim);padding:10px;border-top:1px solid var(--line);margin-top:8px}
+.sw{display:block;width:38px;height:22px;border-radius:4px;background:var(--edge);position:relative;flex:none}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:2px;background:var(--bg);transition:left .15s}
+[aria-checked=true] .sw{background:var(--accent)}
+[aria-checked=true] .sw::before{left:19px}
+
+/* buttons */
+.btn{min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--edge);font-weight:500;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover{background:var(--raised)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:600}
+.btn.main:hover{background:var(--ink-hover)}
+.btn:disabled{background:var(--raised);border-color:var(--raised);color:var(--dim);cursor:not-allowed}
+.btn.full{width:100%}
+.link{min-height:32px;color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edge)}
+.link:hover{text-decoration-color:var(--accent)}
+
+/* page */
+main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.top{padding:26px 36px 0}
+
+/* progress: an editing timeline, one clip per step */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.steps button{position:relative;width:100%;min-height:54px;padding:20px 0 0;padding-inline-end:6px;color:var(--dim);font-size:14px;line-height:1.35;
+  vertical-align:top;display:block}
+.steps button::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-radius:2px;background:var(--raised)}
+.steps .done button::before{background:var(--ink)}
+.steps .now button::before{background:var(--accent)}
+.steps .done button,.steps .now button{color:var(--text)}
+.steps button[aria-current=step]{font-weight:600}
+.steps button:not(:disabled):hover::before{opacity:.75}
+.steps button:disabled{cursor:default}
+.body{flex:1;padding:28px 36px 40px;display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:40px;align-items:start}
+.body.wide{grid-template-columns:minmax(0,1fr)}
+.lead{margin:2px 0 20px;color:var(--dim);max-width:62ch}
+.bar{position:sticky;bottom:0;background:var(--side);border-top:1px solid var(--line);padding:14px 36px;display:flex;gap:12px;align-items:center;z-index:2}
+.bar p{flex:1;color:var(--dim)}

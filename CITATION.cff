@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or write about One Content Hub, please name it and its maker like this."
+title: "One Content Hub"
+abstract: "An agent workspace for content creators: an orchestration app that leads an AI agent from the first idea to the upload page."
+type: software
+authors:
+  - family-names: Albukaai
+    given-names: Mohamad
+    website: "https://mohamadalbukaai.com"
+repository-code: "https://github.com/moalbukaai/one-content-hub"
+url: "https://mohamadalbukaai.com/en/resources/one-content-hub"
+date-released: "2026-12-24"
+version: "1.0.0"
