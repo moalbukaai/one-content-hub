@@ -145,8 +145,8 @@ class Hub:
         p, self.proc = self.proc, None
         if not p or p.poll() is not None:
             return
-        if WINDOWS:  # there is no polite signal for a program without a window: end it and everything it started
-            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+        if WINDOWS:  # there is no polite signal for a program without a window. The app goes first, or it could still note that its agent died;
+            p.kill()  # Windows then ends the agents it started (the Job Object in app/system/processes.py)
         else:
             p.send_signal(signal.SIGTERM)
         try:
