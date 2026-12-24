@@ -17,7 +17,7 @@ router = APIRouter()
 
 
 REPO = "https://github.com/moalbukaai/one-content-hub"
-PUBLIC = False  # True once the project is on GitHub: shows the star links
+PUBLIC = True  # the project is on GitHub: shows the star links
 
 
 @router.get("/api/hub")

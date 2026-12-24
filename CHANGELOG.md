@@ -1,11 +1,12 @@
 # Changelog
 
-What changed, newest first. Each entry says what is new and why. The pull requests hold the details.
+What changed, newest first. Each entry says what is new and why.
 
 ## 2026-12-24
 
 ### Added
 
+- **The project is public**, as release 1.0. The app now shows the links to it on GitHub.
 - **Three diagrams in the README**: the workflow, the orchestration and one job of the agent.
 - **The README says what the project is**: an agent workspace and orchestration app, which leads the agent you already have.
 - **The maker is named** in every code file, when the app starts and in `CITATION.cff`, and a test keeps it there. Your own brands and videos carry no name but yours.
@@ -62,17 +63,17 @@ What changed, newest first. Each entry says what is new and why. The pull reques
 - **Progress strip on every page.** Shows each video that is uploading, being made or ready to check, with its step, the time so far and about how much is left. Before, you had to open the video's page to see this. The estimate comes from the brand's earlier videos.
 - **Talk to the agent while it works.** "Add to the work" gives a working agent a new idea or change. If it finishes before it has done it, the app sends it back in the same conversation, so no note is lost. "Ask how it is going" is answered by a second agent that can only read.
 - **Record your voice in the teleprompter.** Listen, then keep it, record again or delete it. Kept recordings go to the Recording step.
-- **Teleprompter** that lights up the next line when you finish one ([#5](https://github.com/moalbukaai/one-content-hub/pull/5)).
-- **Optional speech engine** for the teleprompter, for better results with dialects. It is downloaded only if you choose it, because it needs a stronger computer ([#8](https://github.com/moalbukaai/one-content-hub/pull/8)).
-- **Image and text posts** from an idea, a topic or a trend ([#4](https://github.com/moalbukaai/one-content-hub/pull/4)).
+- **Teleprompter** that lights up the next line when you finish one.
+- **Optional speech engine** for the teleprompter, for better results with dialects. It is downloaded only if you choose it, because it needs a stronger computer.
+- **Image and text posts** from an idea, a topic or a trend.
 
 ### Fixed
 
-- The teleprompter could listen to the wrong microphone and hear nothing. You now choose it, and see the sound level and the words it hears ([#7](https://github.com/moalbukaai/one-content-hub/pull/7)).
-- The page's scrollbar covered the edge of the teleprompter ([#6](https://github.com/moalbukaai/one-content-hub/pull/6)).
+- The teleprompter could listen to the wrong microphone and hear nothing. You now choose it, and see the sound level and the words it hears.
+- The page's scrollbar covered the edge of the teleprompter.
 - A voice recording in a WebM file was labelled as a face camera video.
 
 ## 2026-12-22
 
 - First version: brands set up by chat, six steps per video, Autofill that never posts for you, four app languages, Claude Code, Codex and OpenCode.
-- README with the benefits and a demo video, and a roadmap ([#1](https://github.com/moalbukaai/one-content-hub/pull/1), [#2](https://github.com/moalbukaai/one-content-hub/pull/2)).
+- README with the benefits and a demo video, and a roadmap.
